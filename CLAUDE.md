@@ -17,3 +17,10 @@ Static single-page 3D home planner for Residensi Brightwood 16-7 (Type C). Deplo
 - Keep it a single static file unless there's a strong reason.
 - Test locally with any static server (`npx serve .`); `file://` breaks ES modules.
 - Plan dimensions come from a non-to-scale sales brochure; site measurements override.
+
+## Assets (added for realism)
+- `assets/models/*.glb` meshopt-compressed; catalogue in `ASSET` (index.html) with real size `d:[w,d,h]` mm, optional `ry` (deg), `s` scale, `m:'ceil'` for ceiling-hung, `lamp` (light height offset). Loaded lazily by `loadAsset`, geometry dequantized for the path tracer.
+- `assets/tex/<id>_{d,n,r}.webp` PBR sets; `TEXDIM` gives real tile size in metres. Presets reference them with `tx`. UVs are in metres (`boxUV`, `planeUV`).
+- `assets/hdri/*.hdr` pure skies chosen by hour in `hdriFor`; sun direction found from the brightest pixel.
+- `assets/weights/rt_ldr_alb_nrm.tza` for the oidn-web denoiser (WebGPU only; skipped otherwise).
+- Keep total assets small: 1k textures, WebP, meshopt. Credit any CC-BY asset in README.
